@@ -22,7 +22,7 @@ params:
   env: production
   title: "我的技术博客"
   description: "记录软件开发、工程实践与持续学习。"
-  author: "你的名字"
+  author: "钟晓锋"
   defaultTheme: auto
   disableThemeToggle: false
   ShowReadingTime: true
@@ -35,13 +35,13 @@ params:
   comments: true
   displayFullLangName: true
   homeInfoParams:
-    Title: "你好，我是你的名字 👋"
+    Title: "你好，我是钟晓锋 👋"
     Content: "这里记录技术实践、读书笔记和持续学习。"
   socialIcons:
     - name: github
-      url: "https://github.com/YOUR_USERNAME"
+      url: "https://github.com/zxf8"
     - name: email
-      url: "mailto:you@example.com"
+      url: "mailto:651948691@qq.com"
   assets:
     disableHLJS: false
     disableFingerprinting: false
