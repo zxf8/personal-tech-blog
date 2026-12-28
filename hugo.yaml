@@ -46,10 +46,10 @@ params:
     disableHLJS: false
     disableFingerprinting: false
   giscus:
-    repo: "YOUR_USERNAME/YOUR_BLOG_REPO"
-    repoId: "REPLACE_WITH_GISCUS_REPO_ID"
+    repo: "zxf8/personal-tech-blog"
+    repoId: "R_kgDOWlHKhw"
     category: "Announcements"
-    categoryId: "REPLACE_WITH_GISCUS_CATEGORY_ID"
+    categoryId: "DIC_kwDOWlHKh84DOl6N"
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"
