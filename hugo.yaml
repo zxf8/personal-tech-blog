@@ -1,0 +1,94 @@
+baseURL: "https://your-project.pages.dev/"
+locale: "zh-CN"
+defaultContentLanguage: "zh"
+timeZone: "Asia/Shanghai"
+title: "我的技术博客"
+theme: ["PaperMod"]
+enableRobotsTXT: true
+enableEmoji: true
+hasCJKLanguage: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+taxonomies:
+  category: categories
+  tag: tags
+
+params:
+  env: production
+  title: "我的技术博客"
+  description: "记录软件开发、工程实践与持续学习。"
+  author: "你的名字"
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  comments: true
+  displayFullLangName: true
+  homeInfoParams:
+    Title: "你好，我是你的名字 👋"
+    Content: "这里记录技术实践、读书笔记和持续学习。"
+  socialIcons:
+    - name: github
+      url: "https://github.com/YOUR_USERNAME"
+    - name: email
+      url: "mailto:you@example.com"
+  assets:
+    disableHLJS: false
+    disableFingerprinting: false
+  giscus:
+    repo: "YOUR_USERNAME/YOUR_BLOG_REPO"
+    repoId: "REPLACE_WITH_GISCUS_REPO_ID"
+    category: "Announcements"
+    categoryId: "REPLACE_WITH_GISCUS_CATEGORY_ID"
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "top"
+    theme: "preferred_color_scheme"
+    lang: "zh-CN"
+
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 10
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 20
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 30
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 40
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 50
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 60
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
