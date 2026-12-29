@@ -24,8 +24,7 @@
     search: app.querySelector("[data-we-search]"),
     filterRating: app.querySelector("[data-we-filter-rating]"),
     filterKind: app.querySelector("[data-we-filter-kind]"),
-    filterSource: app.querySelector("[data-we-filter-source]"),
-    librarySection: app.querySelector("[data-we-library-section]")
+    filterSource: app.querySelector("[data-we-filter-source]")
   };
 
   var mediaExtensions = /\.(jpe?g|png|gif|webp|avif|mp4|webm|mov|m4v|ogv)$/i;
@@ -35,8 +34,6 @@
     current: -1,
     paused: false,
     view: "grid",
-    tab: "library",
-    libraryTab: "library",
     settings: {
       visible: true,
       random: false,
@@ -410,16 +407,6 @@
         viewButton.setAttribute("aria-pressed", String(active));
       });
       renderLibrary();
-    });
-  });
-  app.querySelectorAll("[data-we-library-tab]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      state.libraryTab = button.getAttribute("data-we-library-tab");
-      app.querySelectorAll("[data-we-library-tab]").forEach(function (tabButton) {
-        tabButton.classList.toggle("is-active", tabButton === button);
-      });
-      if (state.libraryTab === "workshop") setStatus("创意工坊需要本地 Wallpaper Engine 或后端服务，当前页面只处理本地文件。");
-      if (state.libraryTab === "properties") setStatus("点击一张壁纸后，这里会显示它的本地文件类型和来源。");
     });
   });
   async function restoreActive() {
