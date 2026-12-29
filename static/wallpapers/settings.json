@@ -1,0 +1,10 @@
+{
+  "visible": true,
+  "opacity": 1,
+  "brightness": 1,
+  "blur": 0,
+  "dim": 0.05,
+  "fit": "cover",
+  "paused": false,
+  "speed": 1
+}

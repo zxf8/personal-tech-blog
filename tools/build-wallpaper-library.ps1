@@ -1,5 +1,6 @@
 param(
-  [string]$SourceRoot = 'D:\04_Game\Steam\steamapps\workshop\content\431960'
+  [string]$SourceRoot = 'D:\04_Game\Steam\steamapps\workshop\content\431960',
+  [int]$Limit = 20
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,6 +17,7 @@ Get-ChildItem -LiteralPath $targetRoot -File | Remove-Item -Force
 
 $entries = @()
 foreach ($directory in Get-ChildItem -LiteralPath $SourceRoot -Directory) {
+  if ($entries.Count -ge $Limit) { break }
   $projectPath = Join-Path $directory.FullName 'project.json'
   if (-not (Test-Path -LiteralPath $projectPath)) { continue }
 

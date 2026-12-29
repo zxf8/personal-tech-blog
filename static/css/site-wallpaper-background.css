@@ -12,7 +12,7 @@
 .site-wallpaper-bg.is-active { opacity: 1; }
 .site-wallpaper-bg::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--site-wallpaper-dim, .22); }
 .site-wallpaper-bg > img,
-.site-wallpaper-bg > video { width: 100%; height: 100%; display: block; object-position: center; object-fit: cover; filter: brightness(var(--site-wallpaper-brightness, .8)) blur(var(--site-wallpaper-blur, 0px)); opacity: var(--site-wallpaper-opacity, .7); transform: scale(1.02); }
+.site-wallpaper-bg > video { width: 100%; height: 100%; display: block; object-position: center; object-fit: cover; image-rendering: auto; filter: brightness(var(--site-wallpaper-brightness, 1)) blur(var(--site-wallpaper-blur, 0px)); opacity: var(--site-wallpaper-opacity, 1); }
 
 body > header,
 body > main,

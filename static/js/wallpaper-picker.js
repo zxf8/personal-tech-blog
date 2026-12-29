@@ -16,11 +16,6 @@
     hint: app.querySelector("[data-we-library-hint]"),
     files: app.querySelector("[data-we-files]"),
     directory: app.querySelector("[data-we-directory]"),
-    panelBody: app.querySelector("[data-we-panel-body]"),
-    togglePanel: app.querySelector("[data-we-toggle-panel]"),
-    visible: app.querySelector("[data-we-visible]"),
-    random: app.querySelector("[data-we-random]"),
-    fit: app.querySelector("[data-we-fit]"),
     play: app.querySelector("[data-we-play]"),
     playTop: app.querySelector("[data-we-play-top]"),
     topTitle: app.querySelector("[data-we-top-title]"),
@@ -30,8 +25,6 @@
     filterRating: app.querySelector("[data-we-filter-rating]"),
     filterKind: app.querySelector("[data-we-filter-kind]"),
     filterSource: app.querySelector("[data-we-filter-source]"),
-    layout: app.querySelector("[data-we-layout]"),
-    settingsPanel: app.querySelector("[data-we-settings-panel]"),
     librarySection: app.querySelector("[data-we-library-section]")
   };
 
@@ -48,23 +41,18 @@
       visible: true,
       random: false,
       speed: 1,
-      opacity: .7,
-      brightness: .8,
+      opacity: 1,
+      brightness: 1,
       blur: 0,
-      dim: .22,
+      dim: .05,
       fit: "cover",
       paused: false
     }
   };
-
-  try {
-    var saved = JSON.parse(localStorage.getItem("hugo-wallpaper-picker-settings") || "{}");
-    state.settings = Object.assign(state.settings, saved);
-  } catch (_) {}
   state.paused = Boolean(state.settings.paused);
 
   function saveSettings() {
-    try { localStorage.setItem("hugo-wallpaper-picker-settings", JSON.stringify(state.settings)); } catch (_) {}
+    return undefined;
   }
 
   function saveActive(item) {
@@ -328,17 +316,6 @@
       media.style.objectFit = state.settings.fit;
       if (media.tagName === "VIDEO") media.playbackRate = Number(state.settings.speed);
     }
-    refs.visible.checked = state.settings.visible;
-    refs.random.checked = state.settings.random;
-    refs.fit.value = state.settings.fit;
-    app.querySelectorAll("[data-we-setting]").forEach(function (input) {
-      var key = input.getAttribute("data-we-setting");
-      input.value = state.settings[key];
-      var output = app.querySelector('[data-we-output="' + key + '"]');
-      if (!output) return;
-      var value = Number(state.settings[key]);
-      output.textContent = key === "speed" ? value.toFixed(2).replace(/\.00$/, "") + "×" : key === "blur" ? value + "px" : Math.round(value * 100) + "%";
-    });
   }
 
   function togglePlayback() {
@@ -435,27 +412,6 @@
       renderLibrary();
     });
   });
-  app.querySelectorAll("[data-we-tab]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      state.tab = button.getAttribute("data-we-tab");
-      app.querySelectorAll("[data-we-tab]").forEach(function (tabButton) {
-        tabButton.classList.toggle("is-active", tabButton === button);
-      });
-      var libraryOnly = state.tab === "library";
-      refs.layout.classList.toggle("library-only", libraryOnly);
-      refs.settingsPanel.hidden = libraryOnly;
-      if (state.tab === "playback") {
-        refs.panelBody.hidden = false;
-        refs.togglePanel.textContent = "收起";
-        refs.togglePanel.setAttribute("aria-expanded", "true");
-      }
-      if (state.tab === "appearance") {
-        refs.panelBody.hidden = false;
-        refs.togglePanel.textContent = "收起";
-        refs.togglePanel.setAttribute("aria-expanded", "true");
-      }
-    });
-  });
   app.querySelectorAll("[data-we-library-tab]").forEach(function (button) {
     button.addEventListener("click", function () {
       state.libraryTab = button.getAttribute("data-we-library-tab");
@@ -466,23 +422,6 @@
       if (state.libraryTab === "properties") setStatus("点击一张壁纸后，这里会显示它的本地文件类型和来源。");
     });
   });
-  refs.visible.addEventListener("change", function () { state.settings.visible = refs.visible.checked; saveSettings(); applySettings(); });
-  refs.random.addEventListener("change", function () { state.settings.random = refs.random.checked; saveSettings(); });
-  refs.fit.addEventListener("change", function () { state.settings.fit = refs.fit.value; saveSettings(); applySettings(); });
-  app.querySelectorAll("[data-we-setting]").forEach(function (input) {
-    input.addEventListener("input", function () {
-      state.settings[input.getAttribute("data-we-setting")] = Number(input.value);
-      saveSettings();
-      applySettings();
-    });
-  });
-  refs.togglePanel.addEventListener("click", function () {
-    var collapsed = refs.panelBody.hidden;
-    refs.panelBody.hidden = !collapsed;
-    refs.togglePanel.textContent = collapsed ? "收起" : "展开";
-    refs.togglePanel.setAttribute("aria-expanded", String(collapsed));
-  });
-
   async function restoreActive() {
     if (!window.HugoWallpaperStore) return;
     try {
@@ -526,8 +465,15 @@
     }
   }
 
-  refs.layout.classList.add("library-only");
-  refs.settingsPanel.hidden = true;
+  async function loadPublicSettings() {
+    try {
+      var response = await fetch("/wallpapers/settings.json", { cache: "no-store" });
+      if (response.ok) state.settings = Object.assign(state.settings, await response.json());
+    } catch (_) {}
+    applySettings();
+  }
+
   applySettings();
+  loadPublicSettings();
   loadCatalog();
 })();

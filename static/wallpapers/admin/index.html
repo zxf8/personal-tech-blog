@@ -47,6 +47,22 @@
       <div class="panel-heading"><div><h2>已发布壁纸</h2><p>删除操作会提交一次 GitHub 变更，并触发 Cloudflare Pages 重新部署。</p></div><button type="button" class="button-secondary" data-refresh>刷新列表</button></div>
       <div class="admin-list" data-admin-list></div>
     </section>
+
+    <section class="admin-card" data-settings-card hidden>
+      <div class="panel-heading"><div><h2>全站壁纸外观</h2><p>这些设置只由管理员调整，会应用到首页和文章页。访客不能修改。</p></div></div>
+      <form class="settings-form" data-settings-form>
+        <label>透明度 <output data-admin-output="opacity">100%</output><input type="range" name="opacity" min="0" max="1" step="0.05" value="1"></label>
+        <label>亮度 <output data-admin-output="brightness">100%</output><input type="range" name="brightness" min="0.2" max="1.5" step="0.05" value="1"></label>
+        <label>模糊 <output data-admin-output="blur">0px</output><input type="range" name="blur" min="0" max="24" step="1" value="0"></label>
+        <label>暗化层 <output data-admin-output="dim">5%</output><input type="range" name="dim" min="0" max="0.75" step="0.05" value="0.05"></label>
+        <label>播放速度 <output data-admin-output="speed">1×</output><input type="range" name="speed" min="0.25" max="2" step="0.05" value="1"></label>
+        <label>填充方式<select name="fit"><option value="cover">铺满</option><option value="contain">完整显示</option></select></label>
+        <label class="settings-check"><input type="checkbox" name="visible" checked> 显示壁纸</label>
+        <label class="settings-check"><input type="checkbox" name="paused"> 暂停动态壁纸</label>
+        <button type="submit">保存全站设置</button>
+      </form>
+      <p class="admin-message" data-settings-message role="status"></p>
+    </section>
   </main>
   <script src="/js/wallpaper-admin.js" defer></script>
 </body>

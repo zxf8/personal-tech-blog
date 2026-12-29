@@ -4,8 +4,7 @@
   var store = window.HugoWallpaperStore;
   if (!store || document.querySelector("[data-we-app]")) return;
 
-  var settings = { visible: true, opacity: .7, brightness: .8, blur: 0, dim: .22, fit: "cover", paused: false };
-  try { settings = Object.assign(settings, JSON.parse(localStorage.getItem("hugo-wallpaper-picker-settings") || "{}")); } catch (_) {}
+  var settings = { visible: true, opacity: 1, brightness: 1, blur: 0, dim: .05, fit: "cover", paused: false, speed: 1 };
 
   var layer = document.createElement("div");
   layer.className = "site-wallpaper-bg";
@@ -15,12 +14,8 @@
   var control = document.createElement("div");
   control.className = "site-wallpaper-control";
   control.hidden = true;
-  control.innerHTML = '<a href="/wallpapers/">壁纸</a><button type="button" data-site-wallpaper-play>暂停</button><button type="button" data-site-wallpaper-hide>隐藏</button>';
+  control.innerHTML = '<a href="/wallpapers/">壁纸库</a>';
   document.body.append(control);
-
-  function saveSettings() {
-    try { localStorage.setItem("hugo-wallpaper-picker-settings", JSON.stringify(settings)); } catch (_) {}
-  }
 
   function applySettings(media) {
     layer.style.setProperty("--site-wallpaper-opacity", settings.visible ? String(settings.opacity) : "0");
@@ -54,26 +49,14 @@
     applySettings(media);
     layer.classList.add("is-active");
     control.hidden = false;
-    control.querySelector("[data-site-wallpaper-play]").textContent = settings.paused ? "播放" : "暂停";
-    control.querySelector("[data-site-wallpaper-hide]").textContent = settings.visible ? "隐藏" : "显示";
   }
 
-  store.getActive().then(show).catch(function () {});
-
-  control.querySelector("[data-site-wallpaper-play]").addEventListener("click", function () {
-    var media = layer.firstElementChild;
-    settings.paused = !settings.paused;
-    if (media && media.tagName === "VIDEO") {
-      if (settings.paused) media.pause();
-      else media.play().catch(function () {});
-    }
-    saveSettings();
-    this.textContent = settings.paused ? "播放" : "暂停";
-  });
-  control.querySelector("[data-site-wallpaper-hide]").addEventListener("click", function () {
-    settings.visible = !settings.visible;
-    saveSettings();
-    applySettings(layer.firstElementChild);
-    this.textContent = settings.visible ? "隐藏" : "显示";
+  fetch("/wallpapers/settings.json", { cache: "no-store" }).then(function (response) {
+    if (!response.ok) throw new Error("settings unavailable");
+    return response.json();
+  }).then(function (remoteSettings) {
+    settings = Object.assign(settings, remoteSettings || {});
+  }).catch(function () {}).then(function () {
+    store.getActive().then(show).catch(function () {});
   });
 })();

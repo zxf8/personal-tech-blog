@@ -16,12 +16,6 @@
     </div>
   </header>
 
-  <nav class="we-main-tabs" aria-label="壁纸功能">
-    <button type="button" class="is-active" data-we-tab="library">壁纸</button>
-    <button type="button" data-we-tab="playback">播放</button>
-    <button type="button" data-we-tab="appearance">外观与玻璃</button>
-  </nav>
-
   <div class="we-stage" data-we-stage>
     <div class="we-media" data-we-media aria-live="polite"></div>
     <div class="we-dim" data-we-dim></div>
@@ -49,52 +43,8 @@
     </div>
   </div>
 
-  <div class="we-layout" data-we-layout>
-    <aside class="we-panel" aria-label="壁纸设置" data-we-settings-panel>
-      <div class="we-panel-title">
-        <h2>壁纸设置</h2>
-        <button type="button" data-we-toggle-panel aria-expanded="true">收起</button>
-      </div>
-      <div class="we-panel-body" data-we-panel-body>
-        <label class="we-toggle-row">
-          <span>显示壁纸</span>
-          <input type="checkbox" data-we-visible checked>
-        </label>
-        <label class="we-toggle-row">
-          <span>随机播放</span>
-          <input type="checkbox" data-we-random>
-        </label>
-        <label class="we-range-row">
-          <span>播放速度 <output data-we-output="speed">1×</output></span>
-          <input type="range" min="0.25" max="2" step="0.05" value="1" data-we-setting="speed">
-        </label>
-        <label class="we-range-row">
-          <span>壁纸透明度 <output data-we-output="opacity">70%</output></span>
-          <input type="range" min="0" max="1" step="0.05" value="0.7" data-we-setting="opacity">
-        </label>
-        <label class="we-range-row">
-          <span>亮度 <output data-we-output="brightness">80%</output></span>
-          <input type="range" min="0.2" max="1.5" step="0.05" value="0.8" data-we-setting="brightness">
-        </label>
-        <label class="we-range-row">
-          <span>模糊 <output data-we-output="blur">0px</output></span>
-          <input type="range" min="0" max="24" step="1" value="0" data-we-setting="blur">
-        </label>
-        <label class="we-range-row">
-          <span>暗化层 <output data-we-output="dim">22%</output></span>
-          <input type="range" min="0" max="0.75" step="0.05" value="0.22" data-we-setting="dim">
-        </label>
-        <label class="we-select-row">
-          <span>填充方式</span>
-          <select data-we-fit>
-            <option value="cover">铺满</option>
-            <option value="contain">完整显示</option>
-          </select>
-        </label>
-      </div>
-    </aside>
-
-    <section class="we-library" aria-label="本地壁纸库" data-we-library-section>
+  <div class="we-layout library-only" data-we-layout>
+    <section class="we-library" aria-label="壁纸库" data-we-library-section>
       <div class="we-subtabs" aria-label="壁纸库分类">
         <button type="button" class="is-active" data-we-library-tab="library">壁纸库</button>
         <button type="button" data-we-library-tab="workshop">创意工坊</button>
@@ -135,7 +85,7 @@
     </section>
   </div>
 
-  <p class="we-note">页面只展示图片、预览 GIF 和受限大小的视频，不执行 Wallpaper Engine 的程序、HTML、脚本或场景包。上传管理需要管理员登录。</p>
+  <p class="we-note">壁纸外观设置只允许管理员在管理后台调整。页面只展示图片、预览 GIF 和受限大小的视频，不执行 Wallpaper Engine 的程序、HTML、脚本或场景包。</p>
 </section>
 
 <script src="{{ "js/wallpaper-picker.js" | relURL }}" defer></script>
