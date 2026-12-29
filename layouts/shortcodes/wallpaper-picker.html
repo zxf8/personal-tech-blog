@@ -28,7 +28,7 @@
     <div class="we-empty" data-we-empty>
       <div class="we-empty-icon" aria-hidden="true">✦</div>
       <h2>Wallpaper Engine 壁纸库</h2>
-      <p>选择一张固定壁纸，它会作为全站背景。上传和维护由站点所有者在本地完成。</p>
+      <p>选择一张壁纸，它会作为全站背景。上传和维护需要管理员登录。</p>
       <div class="we-empty-actions">
         <button type="button" class="we-primary" data-we-reload-catalog>加载壁纸库</button>
       </div>
@@ -103,7 +103,7 @@
       <div class="we-library-header">
         <div>
           <h2>本地壁纸库</h2>
-          <p data-we-library-hint>选择一张壁纸作为全站背景。</p>
+      <p data-we-library-hint>选择一张壁纸作为全站背景，访客只能浏览和选择。</p>
         </div>
         <button type="button" data-we-reload-catalog>刷新</button>
       </div>
@@ -135,7 +135,7 @@
     </section>
   </div>
 
-  <p class="we-note">固定壁纸由站点所有者在本地脚本中维护。页面只展示图片和预览 GIF，不执行 Wallpaper Engine 的程序、HTML、脚本或场景包。</p>
+  <p class="we-note">页面只展示图片、预览 GIF 和受限大小的视频，不执行 Wallpaper Engine 的程序、HTML、脚本或场景包。上传管理需要管理员登录。</p>
 </section>
 
 <script src="{{ "js/wallpaper-picker.js" | relURL }}" defer></script>

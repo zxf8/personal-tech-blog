@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>壁纸管理后台 | 我的技术博客</title>
+  <link rel="stylesheet" href="/css/wallpaper-admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">PERSONAL TECH BLOG</p>
+        <h1>壁纸管理后台</h1>
+        <p>仅管理员可以上传或删除壁纸，访客无法进入管理操作。</p>
+      </div>
+      <a href="/wallpapers/">返回壁纸库</a>
+    </header>
+
+    <section class="admin-card" data-login-card>
+      <h2>管理员登录</h2>
+      <form data-login-form>
+        <label>管理密码<input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">登录管理</button>
+      </form>
+      <p class="admin-message" data-login-message role="status"></p>
+    </section>
+
+    <section class="admin-card" data-panel hidden>
+      <div class="panel-heading">
+        <div><h2>上传 Wallpaper Engine 预览</h2><p>建议上传 Wallpaper Engine 的 preview 图片或 GIF。单文件限制 24 MiB。</p></div>
+        <button type="button" class="button-secondary" data-logout>退出登录</button>
+      </div>
+      <form class="upload-form" data-upload-form>
+        <label class="file-field">预览文件<input type="file" name="file" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.mp4,.webm" required></label>
+        <label>标题<input name="title" maxlength="120" placeholder="例如 Space Journey" required></label>
+        <label>标签<input name="tags" maxlength="180" placeholder="anime, 4K, scene"></label>
+        <label>内容分级<select name="rating"><option>未分级</option><option>Everyone</option><option>PG13</option><option>Mature</option></select></label>
+        <label>类型<input name="type" maxlength="40" value="scene" placeholder="scene"></label>
+        <label class="wide">简介<textarea name="description" maxlength="500" rows="3" placeholder="可选"></textarea></label>
+        <button type="submit">上传并提交到博客</button>
+      </form>
+      <p class="admin-message" data-upload-message role="status"></p>
+    </section>
+
+    <section class="admin-card" data-list-card hidden>
+      <div class="panel-heading"><div><h2>已发布壁纸</h2><p>删除操作会提交一次 GitHub 变更，并触发 Cloudflare Pages 重新部署。</p></div><button type="button" class="button-secondary" data-refresh>刷新列表</button></div>
+      <div class="admin-list" data-admin-list></div>
+    </section>
+  </main>
+  <script src="/js/wallpaper-admin.js" defer></script>
+</body>
+</html>
