@@ -87,7 +87,7 @@
     return null;
   }
 
-  function relativePath(record) { return record.path || record.file.webkitRelativePath || record.file.name; }
+  function relativePath(record) { return record.path || (record.file && (record.file.webkitRelativePath || record.file.name)) || record.name || "wallpaper"; }
 
   function basename(path) {
     return path.split("/").filter(Boolean).pop() || path;
@@ -115,7 +115,8 @@
       source: (meta && meta.source) || "本地",
       rating: (meta && meta.rating) || "未分级",
       project: Boolean(meta && meta.project),
-      url: URL.createObjectURL(record.file)
+      url: record.url || (record.file ? URL.createObjectURL(record.file) : ""),
+      ownedUrl: !record.url && Boolean(record.file)
     };
   }
 
@@ -157,7 +158,7 @@
   }
 
   function clearItems() {
-    state.items.forEach(function (item) { URL.revokeObjectURL(item.url); });
+    state.items.forEach(function (item) { if (item.ownedUrl) URL.revokeObjectURL(item.url); });
     state.items = [];
     state.current = -1;
     refs.media.replaceChildren();
@@ -176,6 +177,24 @@
     state.settings.paused = false;
     saveSettings();
     if (window.HugoWallpaperStore) window.HugoWallpaperStore.clearActive().catch(function () {});
+  }
+
+  function clearBackground() {
+    state.current = -1;
+    refs.media.replaceChildren();
+    refs.empty.hidden = false;
+    refs.current.textContent = "尚未选择壁纸";
+    refs.topTitle.textContent = "壁纸";
+    refs.topMeta.textContent = "固定壁纸库 · 等待选择";
+    refs.topThumb.replaceChildren();
+    refs.play.textContent = "播放";
+    refs.playTop.textContent = "暂停";
+    refs.play.setAttribute("aria-pressed", "false");
+    state.paused = false;
+    state.settings.paused = false;
+    saveSettings();
+    if (window.HugoWallpaperStore) window.HugoWallpaperStore.clearActive().catch(function () {});
+    renderLibrary();
   }
 
   async function loadRecords(records, fromDirectory) {
@@ -358,12 +377,12 @@
     }
   }
 
-  refs.files.addEventListener("change", function () {
+  if (refs.files) refs.files.addEventListener("change", function () {
     loadRecords(Array.from(refs.files.files).map(function (file) { return { file: file, path: file.webkitRelativePath || file.name }; }), false);
     refs.files.value = "";
   });
 
-  refs.directory.addEventListener("change", function () {
+  if (refs.directory) refs.directory.addEventListener("change", function () {
     loadRecords(Array.from(refs.directory.files).map(function (file) { return { file: file, path: file.webkitRelativePath || file.name }; }), true);
     refs.directory.value = "";
   });
@@ -372,7 +391,8 @@
     button.addEventListener("click", function () { refs.files.click(); });
   });
 
-  app.querySelector("[data-we-pick-directory]").addEventListener("click", async function () {
+  var directoryPicker = app.querySelector("[data-we-pick-directory]");
+  if (directoryPicker) directoryPicker.addEventListener("click", async function () {
     if (typeof window.showDirectoryPicker !== "function") {
       refs.directory.click();
       return;
@@ -391,12 +411,13 @@
   refs.playTop.addEventListener("click", togglePlayback);
   app.querySelector("[data-we-prev]").addEventListener("click", function () { activate(state.current - 1); });
   app.querySelector("[data-we-next]").addEventListener("click", next);
-  app.querySelector("[data-we-clear]").addEventListener("click", clearItems);
-  app.querySelector("[data-we-clear-top]").addEventListener("click", clearItems);
+  app.querySelector("[data-we-clear]").addEventListener("click", clearBackground);
+  app.querySelector("[data-we-clear-top]").addEventListener("click", clearBackground);
   app.querySelector("[data-we-refresh]").addEventListener("click", function () {
-    renderLibrary();
-    if (state.current >= 0) activate(state.current);
-    setStatus("壁纸库已刷新。");
+    loadCatalog();
+  });
+  app.querySelectorAll("[data-we-reload-catalog]").forEach(function (button) {
+    button.addEventListener("click", loadCatalog);
   });
   [refs.search, refs.filterRating, refs.filterKind, refs.filterSource].forEach(function (control) {
     control.addEventListener("input", renderLibrary);
@@ -465,18 +486,47 @@
     if (!window.HugoWallpaperStore) return;
     try {
       var record = await window.HugoWallpaperStore.getActive();
-      if (!record || !record.file || !fileKind(record.file, record.path || record.name)) return;
-      var item = makeItem({ file: record.file, path: record.path || record.name }, record.name, record);
+      if (!record || (!record.file && !record.src)) return;
+      var item = makeItem({ file: record.file, url: record.src, path: record.path || record.name }, record.name, record);
       if (!item) return;
-      state.items = [item];
-      renderLibrary();
-      activate(0);
-      setStatus("已恢复上次选择的本地壁纸。");
+      var index = state.items.findIndex(function (candidate) { return candidate.url === item.url || candidate.name === item.name; });
+      if (index >= 0) activate(index);
     } catch (_) {}
+  }
+
+  async function loadCatalog() {
+    try {
+      var response = await fetch("/wallpapers/library.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("catalog unavailable");
+      var entries = await response.json();
+      state.items.forEach(function (item) { if (item.ownedUrl) URL.revokeObjectURL(item.url); });
+      state.items = entries.map(function (entry) {
+        var type = /\.(mp4|webm|mov|m4v|ogv)$/i.test(String(entry.url || "")) ? "video" : "image";
+        return {
+          file: null,
+          path: entry.url,
+          name: entry.title || entry.id,
+          kind: type,
+          source: "项目",
+          rating: entry.rating || "未分级",
+          project: true,
+          tags: entry.tags || [],
+          description: entry.description || "",
+          url: entry.url,
+          ownedUrl: false
+        };
+      });
+      renderLibrary();
+      await restoreActive();
+      if (state.current < 0 && state.items.length) activate(0);
+      setStatus("已加载 " + state.items.length + " 张固定壁纸。");
+    } catch (_) {
+      setStatus("壁纸库暂时无法加载，请检查 static/wallpapers/library.json。");
+    }
   }
 
   refs.layout.classList.add("library-only");
   refs.settingsPanel.hidden = true;
   applySettings();
-  restoreActive();
+  loadCatalog();
 })();

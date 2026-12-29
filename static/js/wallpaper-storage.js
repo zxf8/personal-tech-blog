@@ -40,6 +40,7 @@
         return store.put({
           id: activeKey,
           file: item.file,
+          src: item.url,
           name: item.name,
           path: item.path,
           kind: item.kind,

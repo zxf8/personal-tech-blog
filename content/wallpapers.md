@@ -8,6 +8,8 @@ showShareButtons: false
 showPostNavLinks: false
 ---
 
-选择本机上的 Wallpaper Engine 壁纸文件或壁纸目录，在浏览器中预览。文件只在当前浏览器页面内处理，不会上传到网站。
+这里展示由站点维护者整理的 Wallpaper Engine 固定壁纸库。选择一张壁纸后，它会作为首页和文章页的全站背景。
+
+壁纸库由本地脚本维护，页面不提供公开上传入口。
 
 {{< wallpaper-picker >}}

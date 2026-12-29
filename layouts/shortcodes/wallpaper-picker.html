@@ -12,7 +12,7 @@
     <div class="we-top-actions">
       <button type="button" data-we-play-top>暂停</button>
       <button type="button" data-we-refresh>刷新</button>
-      <button type="button" data-we-clear-top>清除</button>
+      <button type="button" data-we-clear-top>清除背景</button>
     </div>
   </header>
 
@@ -27,14 +27,11 @@
     <div class="we-dim" data-we-dim></div>
     <div class="we-empty" data-we-empty>
       <div class="we-empty-icon" aria-hidden="true">✦</div>
-      <h2>选择本地壁纸</h2>
-      <p>支持图片和视频壁纸，也可以扫描包含 <code>project.json</code> 的 Wallpaper Engine 项目目录。</p>
+      <h2>Wallpaper Engine 壁纸库</h2>
+      <p>选择一张固定壁纸，它会作为全站背景。上传和维护由站点所有者在本地完成。</p>
       <div class="we-empty-actions">
-        <button type="button" class="we-primary" data-we-pick-files>选择壁纸文件</button>
-        <button type="button" class="we-secondary" data-we-pick-directory>选择壁纸目录</button>
+        <button type="button" class="we-primary" data-we-reload-catalog>加载壁纸库</button>
       </div>
-      <input data-we-files type="file" multiple accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.avif,.mp4,.webm,.mov,.m4v,.ogv" hidden>
-      <input data-we-directory type="file" webkitdirectory directory multiple hidden>
     </div>
     <div class="we-status" data-we-status role="status" aria-live="polite"></div>
   </div>
@@ -48,7 +45,7 @@
       <button type="button" data-we-prev aria-label="上一张壁纸">‹</button>
       <button type="button" data-we-play aria-label="播放或暂停" aria-pressed="false">播放</button>
       <button type="button" data-we-next aria-label="下一张壁纸">›</button>
-      <button type="button" data-we-clear>清空</button>
+      <button type="button" data-we-clear>清除背景</button>
     </div>
   </div>
 
@@ -106,9 +103,9 @@
       <div class="we-library-header">
         <div>
           <h2>本地壁纸库</h2>
-          <p data-we-library-hint>选择文件后，壁纸会出现在这里。</p>
+          <p data-we-library-hint>选择一张壁纸作为全站背景。</p>
         </div>
-        <button type="button" data-we-add>添加</button>
+        <button type="button" data-we-reload-catalog>刷新</button>
       </div>
       <div class="we-library-toolbar">
         <input type="search" data-we-search placeholder="搜索壁纸标题..." aria-label="搜索壁纸标题">
@@ -138,7 +135,7 @@
     </section>
   </div>
 
-  <p class="we-note">安全提示：页面只预览图片和视频文件，不会执行 Wallpaper Engine 的程序、HTML、脚本或场景包。刷新页面后需要重新选择本地文件。</p>
+  <p class="we-note">固定壁纸由站点所有者在本地脚本中维护。页面只展示图片和预览 GIF，不执行 Wallpaper Engine 的程序、HTML、脚本或场景包。</p>
 </section>
 
 <script src="{{ "js/wallpaper-picker.js" | relURL }}" defer></script>

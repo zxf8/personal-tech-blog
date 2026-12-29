@@ -38,10 +38,10 @@
   }
 
   function show(record) {
-    if (!record || !record.file) return;
-    var kind = record.kind || (record.file.type && record.file.type.indexOf("video/") === 0 ? "video" : "image");
+    if (!record || (!record.file && !record.src)) return;
+    var kind = record.kind || (record.file && record.file.type && record.file.type.indexOf("video/") === 0 ? "video" : "image");
     var media = kind === "video" ? document.createElement("video") : document.createElement("img");
-    media.src = URL.createObjectURL(record.file);
+    media.src = record.src || URL.createObjectURL(record.file);
     if (kind === "video") {
       media.autoplay = !settings.paused;
       media.loop = true;
