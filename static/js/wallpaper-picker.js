@@ -248,7 +248,8 @@
         preview.preload = "metadata";
       } else {
         preview.alt = "";
-        preview.loading = "lazy";
+        preview.loading = index < 24 ? "eager" : "lazy";
+        preview.decoding = "async";
       }
       var label = document.createElement("span");
       label.className = "we-card-label";

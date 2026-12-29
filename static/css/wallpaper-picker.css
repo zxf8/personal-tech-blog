@@ -160,7 +160,9 @@
 .we-view-switch button.is-active { border-color: #58d6ed; background: rgba(38, 113, 135, .55); color: #fff; }
 .we-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; padding: 0 1rem 1rem; }
 .we-grid.is-list { grid-template-columns: 1fr; }
-.we-card { position: relative; min-width: 0; overflow: hidden; padding: 0; border-radius: 12px; text-align: left; background: var(--theme); }
+.we-app .we-card { position: relative; min-width: 0; overflow: hidden; padding: 0; border: 1px solid var(--we-border); border-radius: 12px; text-align: left; background: var(--theme); }
+.we-app .we-card:hover { border-color: var(--we-accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .24); }
+.we-app .we-card:focus-visible { border-color: var(--we-accent); outline: 2px solid var(--we-accent-soft); outline-offset: 2px; }
 .we-card.is-active { border-color: var(--we-accent); box-shadow: 0 0 0 2px var(--we-accent-soft); }
 .we-card-media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
 .we-card-label { display: block; overflow: hidden; padding: .5rem .6rem .6rem; text-overflow: ellipsis; white-space: nowrap; font-size: .82rem; }
