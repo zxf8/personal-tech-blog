@@ -6,24 +6,34 @@
   <title>壁纸管理后台 | 我的技术博客</title>
   <link rel="stylesheet" href="/css/wallpaper-admin.css">
 </head>
-<body>
-  <main class="admin-shell">
+<body class="admin-login-page">
+  <main class="admin-shell admin-login-shell">
     <header class="admin-header">
       <div>
-        <p class="eyebrow">PERSONAL TECH BLOG</p>
+        <div class="admin-brand"><span class="admin-brand-mark" aria-hidden="true">✦</span><span>PERSONAL TECH BLOG</span></div>
         <h1>壁纸管理后台</h1>
-        <p>仅管理员可以上传或删除壁纸，访客无法进入管理操作。</p>
+        <p>管理壁纸资源和全站显示设置。后台入口仅对站点管理员开放。</p>
       </div>
-      <a href="/wallpapers/">返回壁纸库</a>
+      <a class="back-link" href="/wallpapers/"><span aria-hidden="true">←</span> 返回壁纸库</a>
     </header>
 
-    <section class="admin-card" data-login-card>
-      <h2>管理员登录</h2>
-      <form data-login-form>
-        <label>管理密码<input type="password" name="password" autocomplete="current-password" required></label>
-        <button type="submit">登录管理</button>
+    <section class="admin-card login-card" data-login-card>
+      <div class="login-intro">
+        <span class="login-badge">PRIVATE CONSOLE</span>
+        <h2>管理员登录</h2>
+        <p>验证身份后，你可以发布壁纸、调整全站外观，并管理站点内容。</p>
+      </div>
+      <form class="login-form" data-login-form>
+        <label class="password-field" for="admin-password">管理密码
+          <span class="password-control">
+            <input id="admin-password" type="password" name="password" autocomplete="current-password" autofocus required>
+            <button type="button" class="password-toggle" data-toggle-password aria-label="显示密码">显示</button>
+          </span>
+        </label>
+        <button class="login-submit" type="submit"><span data-login-label>进入管理后台</span><span data-login-loading hidden>验证中…</span></button>
       </form>
       <p class="admin-message" data-login-message role="status"></p>
+      <p class="login-security"><span aria-hidden="true">●</span> 使用加密会话保存登录状态，关闭浏览器后仍受有效期保护。</p>
     </section>
 
     <section class="admin-card" data-panel hidden>

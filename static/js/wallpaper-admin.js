@@ -11,6 +11,11 @@
   const uploadMessage = document.querySelector("[data-upload-message]");
   const settingsMessage = document.querySelector("[data-settings-message]");
   const list = document.querySelector("[data-admin-list]");
+  const passwordInput = document.querySelector("#admin-password");
+  const passwordToggle = document.querySelector("[data-toggle-password]");
+  const loginSubmit = document.querySelector(".login-submit");
+  const loginLabel = document.querySelector("[data-login-label]");
+  const loginLoading = document.querySelector("[data-login-loading]");
   const showMessage = (target, message, error) => { target.textContent = message || ""; target.style.color = error ? "#ff9ca5" : ""; };
 
   async function request(path, options) {
@@ -75,9 +80,13 @@
 
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    loginSubmit.disabled = true;
+    loginLabel.hidden = true;
+    loginLoading.hidden = false;
     showMessage(loginMessage, "正在验证…", false);
     try { await request("/api/admin/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: new FormData(loginForm).get("password") }) }); showPanel(); }
     catch (error) { showMessage(loginMessage, error.message, true); }
+    finally { loginSubmit.disabled = false; loginLabel.hidden = false; loginLoading.hidden = true; }
   });
 
   uploadForm.addEventListener("submit", async (event) => {
@@ -104,5 +113,11 @@
   });
   document.querySelector("[data-logout]").addEventListener("click", async () => { await request("/api/admin/logout", { method: "POST" }).catch(() => {}); location.reload(); });
   document.querySelector("[data-refresh]").addEventListener("click", () => loadList().catch((error) => showMessage(uploadMessage, error.message, true)));
+  passwordToggle.addEventListener("click", () => {
+    const visible = passwordInput.type === "text";
+    passwordInput.type = visible ? "password" : "text";
+    passwordToggle.textContent = visible ? "显示" : "隐藏";
+    passwordToggle.setAttribute("aria-label", visible ? "显示密码" : "隐藏密码");
+  });
   request("/api/admin/status", { cache: "no-store" }).then((data) => { if (data.authenticated) showPanel(); }).catch(() => {});
 })();

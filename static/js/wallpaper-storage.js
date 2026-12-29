@@ -4,9 +4,11 @@
   var databaseName = "hugo-wallpaper-picker";
   var storeName = "wallpapers";
   var activeKey = "active";
+  var databasePromise;
 
   function openDatabase() {
-    return new Promise(function (resolve, reject) {
+    if (databasePromise) return databasePromise;
+    databasePromise = new Promise(function (resolve, reject) {
       if (!window.indexedDB) {
         reject(new Error("IndexedDB is unavailable"));
         return;
@@ -17,7 +19,11 @@
       };
       request.onsuccess = function () { resolve(request.result); };
       request.onerror = function () { reject(request.error || new Error("Unable to open IndexedDB")); };
+    }).catch(function (error) {
+      databasePromise = null;
+      throw error;
     });
+    return databasePromise;
   }
 
   function runTransaction(mode, action) {
@@ -28,7 +34,8 @@
         var request = action(store);
         request.onsuccess = function () { resolve(request.result); };
         request.onerror = function () { reject(request.error || new Error("IndexedDB request failed")); };
-        transaction.oncomplete = function () { database.close(); };
+        transaction.oncomplete = function () {};
+        database.onversionchange = function () { database.close(); databasePromise = null; };
         transaction.onerror = function () { reject(transaction.error || new Error("IndexedDB transaction failed")); };
       });
     });

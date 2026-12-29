@@ -42,8 +42,11 @@
       media.loop = true;
       media.muted = true;
       media.playsInline = true;
+      media.preload = "metadata";
     } else {
       media.alt = "本地壁纸";
+      media.decoding = "async";
+      media.fetchPriority = "high";
     }
     layer.replaceChildren(media);
     applySettings(media);
@@ -51,12 +54,14 @@
     control.hidden = false;
   }
 
-  fetch("/wallpapers/settings.json", { cache: "no-store" }).then(function (response) {
+  var activePromise = store.getActive().then(show).catch(function () {});
+  var settingsPromise = fetch("/wallpapers/settings.json", { cache: "default" }).then(function (response) {
     if (!response.ok) throw new Error("settings unavailable");
     return response.json();
   }).then(function (remoteSettings) {
     settings = Object.assign(settings, remoteSettings || {});
+    applySettings(layer.firstElementChild);
   }).catch(function () {}).then(function () {
-    store.getActive().then(show).catch(function () {});
+    return activePromise;
   });
 })();
