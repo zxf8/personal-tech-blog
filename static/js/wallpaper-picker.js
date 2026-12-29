@@ -52,7 +52,8 @@
       brightness: .8,
       blur: 0,
       dim: .22,
-      fit: "cover"
+      fit: "cover",
+      paused: false
     }
   };
 
@@ -60,9 +61,17 @@
     var saved = JSON.parse(localStorage.getItem("hugo-wallpaper-picker-settings") || "{}");
     state.settings = Object.assign(state.settings, saved);
   } catch (_) {}
+  state.paused = Boolean(state.settings.paused);
 
   function saveSettings() {
     try { localStorage.setItem("hugo-wallpaper-picker-settings", JSON.stringify(state.settings)); } catch (_) {}
+  }
+
+  function saveActive(item) {
+    if (!window.HugoWallpaperStore || !item) return;
+    window.HugoWallpaperStore.saveActive(item).catch(function () {
+      setStatus("当前浏览器无法持久保存本地文件，刷新后需要重新选择。");
+    });
   }
 
   function setStatus(message) {
@@ -163,6 +172,10 @@
     refs.play.textContent = "播放";
     refs.play.setAttribute("aria-pressed", "false");
     refs.playTop.textContent = "暂停";
+    state.paused = false;
+    state.settings.paused = false;
+    saveSettings();
+    if (window.HugoWallpaperStore) window.HugoWallpaperStore.clearActive().catch(function () {});
   }
 
   async function loadRecords(records, fromDirectory) {
@@ -281,6 +294,7 @@
     refs.play.textContent = state.paused ? "播放" : "暂停";
     refs.play.setAttribute("aria-pressed", String(!state.paused));
     refs.playTop.textContent = state.paused ? "播放" : "暂停";
+    saveActive(item);
     updateCardState();
     applySettings();
   }
@@ -322,6 +336,8 @@
     refs.play.textContent = state.paused ? "播放" : "暂停";
     refs.play.setAttribute("aria-pressed", String(!state.paused));
     refs.playTop.textContent = state.paused ? "播放" : "暂停";
+    state.settings.paused = state.paused;
+    saveSettings();
     if (state.current >= 0) refs.topMeta.textContent = (state.items[state.current].kind === "video" ? "视频" : "图片") + " · " + state.items[state.current].source + (state.paused ? " · 已暂停" : " · 播放中");
   }
 
@@ -445,7 +461,22 @@
     refs.togglePanel.setAttribute("aria-expanded", String(collapsed));
   });
 
+  async function restoreActive() {
+    if (!window.HugoWallpaperStore) return;
+    try {
+      var record = await window.HugoWallpaperStore.getActive();
+      if (!record || !record.file || !fileKind(record.file, record.path || record.name)) return;
+      var item = makeItem({ file: record.file, path: record.path || record.name }, record.name, record);
+      if (!item) return;
+      state.items = [item];
+      renderLibrary();
+      activate(0);
+      setStatus("已恢复上次选择的本地壁纸。");
+    } catch (_) {}
+  }
+
   refs.layout.classList.add("library-only");
   refs.settingsPanel.hidden = true;
   applySettings();
+  restoreActive();
 })();
