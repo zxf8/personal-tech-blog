@@ -248,7 +248,7 @@
         preview.preload = "metadata";
       } else {
         preview.alt = "";
-        preview.loading = index < 24 ? "eager" : "lazy";
+        preview.loading = index < 8 ? "eager" : "lazy";
         preview.decoding = "async";
       }
       var label = document.createElement("span");
