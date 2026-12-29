@@ -68,6 +68,10 @@ menu:
       name: 文章
       url: /posts/
       weight: 20
+    - identifier: wallpapers
+      name: 壁纸
+      url: /wallpapers/
+      weight: 25
     - identifier: archives
       name: 归档
       url: /archives/

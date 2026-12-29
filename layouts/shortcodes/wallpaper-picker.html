@@ -1,0 +1,144 @@
+<link rel="stylesheet" href="{{ "css/wallpaper-picker.css" | relURL }}">
+
+<section class="we-app" data-we-app>
+  <header class="we-topbar">
+    <div class="we-topbar-current">
+      <div class="we-top-thumb" data-we-top-thumb aria-hidden="true"></div>
+      <div>
+        <strong data-we-top-title>壁纸</strong>
+        <span data-we-top-meta>本地壁纸库 · 等待选择</span>
+      </div>
+    </div>
+    <div class="we-top-actions">
+      <button type="button" data-we-play-top>暂停</button>
+      <button type="button" data-we-refresh>刷新</button>
+      <button type="button" data-we-clear-top>清除</button>
+    </div>
+  </header>
+
+  <nav class="we-main-tabs" aria-label="壁纸功能">
+    <button type="button" class="is-active" data-we-tab="library">壁纸</button>
+    <button type="button" data-we-tab="playback">播放</button>
+    <button type="button" data-we-tab="appearance">外观与玻璃</button>
+  </nav>
+
+  <div class="we-stage" data-we-stage>
+    <div class="we-media" data-we-media aria-live="polite"></div>
+    <div class="we-dim" data-we-dim></div>
+    <div class="we-empty" data-we-empty>
+      <div class="we-empty-icon" aria-hidden="true">✦</div>
+      <h2>选择本地壁纸</h2>
+      <p>支持图片和视频壁纸，也可以扫描包含 <code>project.json</code> 的 Wallpaper Engine 项目目录。</p>
+      <div class="we-empty-actions">
+        <button type="button" class="we-primary" data-we-pick-files>选择壁纸文件</button>
+        <button type="button" class="we-secondary" data-we-pick-directory>选择壁纸目录</button>
+      </div>
+      <input data-we-files type="file" multiple accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.avif,.mp4,.webm,.mov,.m4v,.ogv" hidden>
+      <input data-we-directory type="file" webkitdirectory directory multiple hidden>
+    </div>
+    <div class="we-status" data-we-status role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="we-toolbar">
+    <div class="we-current">
+      <strong data-we-current>尚未选择壁纸</strong>
+      <span data-we-count></span>
+    </div>
+    <div class="we-toolbar-actions">
+      <button type="button" data-we-prev aria-label="上一张壁纸">‹</button>
+      <button type="button" data-we-play aria-label="播放或暂停" aria-pressed="false">播放</button>
+      <button type="button" data-we-next aria-label="下一张壁纸">›</button>
+      <button type="button" data-we-clear>清空</button>
+    </div>
+  </div>
+
+  <div class="we-layout" data-we-layout>
+    <aside class="we-panel" aria-label="壁纸设置" data-we-settings-panel>
+      <div class="we-panel-title">
+        <h2>壁纸设置</h2>
+        <button type="button" data-we-toggle-panel aria-expanded="true">收起</button>
+      </div>
+      <div class="we-panel-body" data-we-panel-body>
+        <label class="we-toggle-row">
+          <span>显示壁纸</span>
+          <input type="checkbox" data-we-visible checked>
+        </label>
+        <label class="we-toggle-row">
+          <span>随机播放</span>
+          <input type="checkbox" data-we-random>
+        </label>
+        <label class="we-range-row">
+          <span>播放速度 <output data-we-output="speed">1×</output></span>
+          <input type="range" min="0.25" max="2" step="0.05" value="1" data-we-setting="speed">
+        </label>
+        <label class="we-range-row">
+          <span>壁纸透明度 <output data-we-output="opacity">70%</output></span>
+          <input type="range" min="0" max="1" step="0.05" value="0.7" data-we-setting="opacity">
+        </label>
+        <label class="we-range-row">
+          <span>亮度 <output data-we-output="brightness">80%</output></span>
+          <input type="range" min="0.2" max="1.5" step="0.05" value="0.8" data-we-setting="brightness">
+        </label>
+        <label class="we-range-row">
+          <span>模糊 <output data-we-output="blur">0px</output></span>
+          <input type="range" min="0" max="24" step="1" value="0" data-we-setting="blur">
+        </label>
+        <label class="we-range-row">
+          <span>暗化层 <output data-we-output="dim">22%</output></span>
+          <input type="range" min="0" max="0.75" step="0.05" value="0.22" data-we-setting="dim">
+        </label>
+        <label class="we-select-row">
+          <span>填充方式</span>
+          <select data-we-fit>
+            <option value="cover">铺满</option>
+            <option value="contain">完整显示</option>
+          </select>
+        </label>
+      </div>
+    </aside>
+
+    <section class="we-library" aria-label="本地壁纸库" data-we-library-section>
+      <div class="we-subtabs" aria-label="壁纸库分类">
+        <button type="button" class="is-active" data-we-library-tab="library">壁纸库</button>
+        <button type="button" data-we-library-tab="workshop">创意工坊</button>
+        <button type="button" data-we-library-tab="properties">壁纸属性</button>
+      </div>
+      <div class="we-library-header">
+        <div>
+          <h2>本地壁纸库</h2>
+          <p data-we-library-hint>选择文件后，壁纸会出现在这里。</p>
+        </div>
+        <button type="button" data-we-add>添加</button>
+      </div>
+      <div class="we-library-toolbar">
+        <input type="search" data-we-search placeholder="搜索壁纸标题..." aria-label="搜索壁纸标题">
+        <select data-we-filter-rating aria-label="按内容分级筛选">
+          <option value="all">内容...</option>
+          <option value="Everyone">Everyone</option>
+          <option value="PG13">PG13</option>
+          <option value="Mature">Mature</option>
+          <option value="未分级">未分级</option>
+        </select>
+        <select data-we-filter-kind aria-label="按类型筛选">
+          <option value="all">类型</option>
+          <option value="image">图片</option>
+          <option value="video">视频</option>
+        </select>
+        <select data-we-filter-source aria-label="按来源筛选">
+          <option value="all">来源...</option>
+          <option value="本地">本地</option>
+          <option value="项目">项目</option>
+        </select>
+        <div class="we-view-switch" role="group" aria-label="切换显示方式">
+          <button type="button" data-we-view="list" aria-pressed="false">列表</button>
+          <button type="button" class="is-active" data-we-view="grid" aria-pressed="true">卡片</button>
+        </div>
+      </div>
+      <div class="we-grid" data-we-grid></div>
+    </section>
+  </div>
+
+  <p class="we-note">安全提示：页面只预览图片和视频文件，不会执行 Wallpaper Engine 的程序、HTML、脚本或场景包。刷新页面后需要重新选择本地文件。</p>
+</section>
+
+<script src="{{ "js/wallpaper-picker.js" | relURL }}" defer></script>
