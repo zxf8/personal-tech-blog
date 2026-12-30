@@ -1,4 +1,4 @@
-# 私有壁纸管理后台
+# 内容管理台中的壁纸资源
 
 这个站点使用 Cloudflare Pages Functions 调用 GitHub Contents API。后台登录成功后，壁纸文件和 `static/wallpapers/library.json` 会提交到 GitHub，Cloudflare Pages 继续自动构建。R2、数据库和独立服务器都不需要。
 
@@ -20,7 +20,7 @@
 
 ## 使用方式
 
-打开 `/wallpapers/admin/`，输入后台密码。上传成功后会产生两次 GitHub 提交，一次提交预览文件，一次更新壁纸清单。Cloudflare Pages 构建完成后，前台壁纸库会出现新资源。
+打开 `/wallpapers/admin/`，输入内容管理台密码。上传成功后会产生两次 GitHub 提交，一次提交预览文件，一次更新壁纸清单。Cloudflare Pages 构建完成后，前台壁纸库会出现新资源。
 
 后台的“全站壁纸外观”区域可以调整透明度、亮度、模糊、暗化层、播放速度和填充方式。公开壁纸页不再提供这些设置控件，所有访客使用管理员保存的全站默认值。
 

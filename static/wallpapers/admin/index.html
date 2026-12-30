@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>壁纸管理后台 | 我的技术博客</title>
+  <title>内容管理台 | 我的技术博客</title>
   <link rel="stylesheet" href="/css/wallpaper-admin.css">
 </head>
 <body class="admin-login-page">
@@ -11,8 +11,8 @@
     <header class="admin-header">
       <div>
         <div class="admin-brand"><span class="admin-brand-mark" aria-hidden="true">✦</span><span>PERSONAL TECH BLOG</span></div>
-        <h1>壁纸管理后台</h1>
-        <p>管理壁纸资源和全站显示设置。后台入口仅对站点管理员开放。</p>
+        <h1>内容管理台</h1>
+        <p>集中管理技术文章、壁纸资源和全站显示设置。</p>
       </div>
       <a class="back-link" href="/wallpapers/"><span aria-hidden="true">←</span> 返回壁纸库</a>
     </header>
@@ -21,7 +21,7 @@
       <div class="login-intro">
         <span class="login-badge">PRIVATE CONSOLE</span>
         <h2>管理员登录</h2>
-        <p>验证身份后，你可以发布壁纸、调整全站外观，并管理站点内容。</p>
+        <p>验证身份后，你可以发布文章、管理壁纸并调整全站外观。</p>
       </div>
       <form class="login-form" data-login-form>
         <label class="password-field" for="admin-password">管理密码
@@ -30,7 +30,7 @@
             <button type="button" class="password-toggle" data-toggle-password aria-label="显示密码">显示</button>
           </span>
         </label>
-        <button class="login-submit" type="submit"><span data-login-label>进入管理后台</span><span data-login-loading hidden>验证中…</span></button>
+        <button class="login-submit" type="submit"><span data-login-label>进入内容管理台</span><span data-login-loading hidden>验证中…</span></button>
       </form>
       <p class="admin-message" data-login-message role="status"></p>
       <p class="login-security"><span aria-hidden="true">●</span> 使用加密会话保存登录状态，关闭浏览器后仍受有效期保护。</p>
@@ -38,7 +38,7 @@
 
     <section class="admin-card" data-panel hidden>
       <div class="panel-heading">
-        <div><h2>上传 Wallpaper Engine 预览</h2><p>建议上传 Wallpaper Engine 的 preview 图片或 GIF。单文件限制 24 MiB。</p></div>
+        <div><span class="section-kicker">MEDIA LIBRARY</span><h2>壁纸资源</h2><p>上传 Wallpaper Engine 的预览图片或 GIF。单文件限制 24 MiB。</p></div>
         <button type="button" class="button-secondary" data-logout>退出登录</button>
       </div>
       <form class="upload-form" data-upload-form>
@@ -54,12 +54,12 @@
     </section>
 
     <section class="admin-card" data-list-card hidden>
-      <div class="panel-heading"><div><h2>已发布壁纸</h2><p>删除操作会提交一次 GitHub 变更，并触发 Cloudflare Pages 重新部署。</p></div><button type="button" class="button-secondary" data-refresh>刷新列表</button></div>
+      <div class="panel-heading"><div><h2>已发布壁纸</h2><p>删除操作会提交 GitHub 变更，前台会在部署完成后更新。</p></div><button type="button" class="button-secondary" data-refresh>刷新列表</button></div>
       <div class="admin-list" data-admin-list></div>
     </section>
 
     <section class="admin-card" data-settings-card hidden>
-      <div class="panel-heading"><div><h2>全站壁纸外观</h2><p>这些设置只由管理员调整，会应用到首页和文章页。访客不能修改。</p></div></div>
+      <div class="panel-heading"><div><h2>全站背景设置</h2><p>这些设置会应用到首页和文章页，访客不能修改。</p></div></div>
       <form class="settings-form" data-settings-form>
         <label>透明度 <output data-admin-output="opacity">100%</output><input type="range" name="opacity" min="0" max="1" step="0.05" value="1"></label>
         <label>亮度 <output data-admin-output="brightness">100%</output><input type="range" name="brightness" min="0.2" max="1.5" step="0.05" value="1"></label>
@@ -72,6 +72,43 @@
         <button type="submit">保存全站设置</button>
       </form>
       <p class="admin-message" data-settings-message role="status"></p>
+    </section>
+
+    <section class="admin-card posts-card" data-posts-card hidden>
+      <div class="panel-heading">
+        <div><span class="section-kicker">MARKDOWN WORKSPACE</span><h2>文章管理</h2><p>文章原文会保存到 GitHub 的 <code>content/posts</code>，草稿不会出现在生产站点。</p></div>
+        <button type="button" class="button-secondary" data-new-post>新建文章</button>
+      </div>
+      <div class="posts-layout">
+        <aside class="post-list" aria-label="文章列表">
+          <div class="post-list-heading"><strong>文章列表</strong><button type="button" class="button-secondary compact-button" data-refresh-posts>刷新</button></div>
+          <div data-post-list><p class="empty-state">正在读取文章…</p></div>
+        </aside>
+        <form class="post-editor" data-post-form>
+          <div class="editor-heading"><div><span class="section-kicker">EDITOR</span><h3 data-editor-title>新建文章</h3></div><span class="editor-state" data-editor-state>未保存</span></div>
+          <div class="post-fields">
+            <label>标题<input name="title" maxlength="160" placeholder="例如：我如何优化 Hugo 博客" required></label>
+            <label>Slug<input name="slug" maxlength="80" placeholder="hugo-blog-optimization" required></label>
+            <label>日期<input type="date" name="date" required></label>
+            <label>摘要<input name="summary" maxlength="300" placeholder="可选，用于文章列表和 SEO 摘要"></label>
+            <label>标签<input name="tags" maxlength="180" placeholder="Hugo, Cloudflare, 前端"></label>
+            <label>分类<input name="categories" maxlength="120" placeholder="技术实践"></label>
+          </div>
+          <div class="markdown-toolbar" role="toolbar" aria-label="Markdown 工具栏">
+            <button type="button" data-md-action="heading" title="二级标题">H2</button>
+            <button type="button" data-md-action="bold" title="粗体"><strong>B</strong></button>
+            <button type="button" data-md-action="code" title="行内代码">&lt;/&gt;</button>
+            <button type="button" data-md-action="link" title="链接">链接</button>
+            <button type="button" data-md-action="list" title="列表">列表</button>
+          </div>
+          <label class="body-field">Markdown 正文<textarea name="body" rows="18" placeholder="从这里开始写 Markdown…" required></textarea></label>
+          <div class="editor-footer">
+            <label class="draft-check"><input type="checkbox" name="draft" checked> 保存为草稿</label>
+            <div class="editor-actions"><button type="button" class="button-secondary" data-save-draft>保存草稿</button><button type="button" data-publish-post>发布文章</button></div>
+          </div>
+          <p class="admin-message" data-post-message role="status"></p>
+        </form>
+      </div>
     </section>
   </main>
   <script src="/js/wallpaper-admin.js" defer></script>

@@ -14,7 +14,7 @@
   var control = document.createElement("div");
   control.className = "site-wallpaper-control";
   control.hidden = true;
-  control.innerHTML = '<a href="/wallpapers/">壁纸库</a>';
+  control.innerHTML = '<a href="/wallpapers/" aria-label="打开壁纸库"><span aria-hidden="true">✦</span><span>壁纸库</span></a>';
   document.body.append(control);
 
   function applySettings(media) {
