@@ -6,7 +6,7 @@
   loader.className = "site-transition-loader";
   loader.setAttribute("role", "status");
   loader.setAttribute("aria-label", "页面加载中");
-  loader.innerHTML = '<div class="site-transition-loader-card"><span class="site-transition-loader-ring" aria-hidden="true"></span><span>正在打开</span></div>';
+  loader.innerHTML = '<div class="site-transition-loader-card"><span class="loading-264" aria-hidden="true"></span><span>正在打开</span></div>';
   document.body.appendChild(loader);
 
   function eligible(anchor) {
