@@ -197,6 +197,17 @@
     finally { submit.disabled = false; }
   }
 
+  function activateAdminSection(sectionName) {
+    document.querySelectorAll("[data-admin-nav]").forEach((button) => {
+      const active = button.dataset.adminNav === sectionName;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-current", active ? "page" : "false");
+    });
+    document.querySelectorAll("[data-admin-section]").forEach((section) => {
+      section.hidden = section.dataset.adminSection !== sectionName;
+    });
+  }
+
   function applyMarkdownAction(action) {
     const textarea = postForm.elements.body;
     const start = textarea.selectionStart;
@@ -215,10 +226,7 @@
   function showPanel() {
     loginCard.hidden = true;
     panel.hidden = false;
-    panel.prepend(postsCard);
-    listCard.hidden = false;
-    settingsCard.hidden = false;
-    postsCard.hidden = false;
+    activateAdminSection("posts");
     resetPostEditor();
     loadList().catch((error) => showMessage(uploadMessage, error.message, true));
     loadSettings().catch((error) => showMessage(settingsMessage, error.message, true));
@@ -254,6 +262,7 @@
   document.querySelector("[data-publish-post]").addEventListener("click", () => { postForm.elements.draft.checked = false; savePost(false); });
   document.querySelector("[data-new-post]").addEventListener("click", () => { clearLocalDraft(); resetPostEditor(); });
   document.querySelector("[data-refresh-posts]").addEventListener("click", () => loadPosts().catch((error) => showMessage(postMessage, error.message, true)));
+  document.querySelectorAll("[data-admin-nav]").forEach((button) => button.addEventListener("click", () => activateAdminSection(button.dataset.adminNav)));
   document.querySelector("[data-logout]").addEventListener("click", async () => { await request("/api/admin/logout", { method: "POST" }).catch(() => {}); location.reload(); });
   document.querySelector("[data-refresh]").addEventListener("click", () => loadList().catch((error) => showMessage(uploadMessage, error.message, true)));
   passwordToggle.addEventListener("click", () => { const visible = passwordInput.type === "text"; passwordInput.type = visible ? "password" : "text"; passwordToggle.textContent = visible ? "显示" : "隐藏"; passwordToggle.setAttribute("aria-label", visible ? "显示密码" : "隐藏密码"); });

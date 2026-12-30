@@ -1,0 +1,18 @@
+.site-transition-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 10, 17, .24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+  backdrop-filter: blur(5px);
+}
+
+.site-transition-loader.is-visible { opacity: 1; pointer-events: auto; }
+.site-transition-loader-card { display: grid; justify-items: center; gap: .7rem; padding: 1.05rem 1.2rem; border: 1px solid rgba(255, 255, 255, .2); border-radius: 20px; background: rgba(15, 18, 29, .78); box-shadow: 0 18px 45px rgba(0, 0, 0, .28); color: #fff; font-size: .78rem; font-weight: 600; }
+.site-transition-loader-ring { width: 2.35rem; height: 2.35rem; border: 3px solid transparent; border-top-color: #feda75; border-right-color: #fa7e1e; border-bottom-color: #d62976; border-left-color: #4f5bd5; border-radius: 50%; animation: site-loader-spin .72s linear infinite; box-shadow: 0 0 20px rgba(214, 41, 118, .28); }
+@keyframes site-loader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .site-transition-loader-ring { animation-duration: 1.8s; } }
