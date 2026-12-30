@@ -1,5 +1,5 @@
 ---
-title: "本地壁纸"
+title: "壁纸库"
 date: 2026-12-29T09:00:00+08:00
 draft: false
 comments: false
