@@ -215,6 +215,7 @@
   function showPanel() {
     loginCard.hidden = true;
     panel.hidden = false;
+    panel.prepend(postsCard);
     listCard.hidden = false;
     settingsCard.hidden = false;
     postsCard.hidden = false;
