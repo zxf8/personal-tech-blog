@@ -4,7 +4,7 @@
 
 在现有 `/wallpapers/admin/` 私有后台中增加“文章管理”区域。管理员填写 Markdown 和 front matter 后，系统把原文提交到 GitHub 的 `content/posts/`，Cloudflare Pages 自动构建并发布。文章原文始终保存在 Git 仓库中，不引入服务器、数据库或付费服务。
 
-## 管理后台界面
+## 内容管理台界面
 
 - 文章列表展示标题、slug、更新时间和草稿状态
 - 新建和编辑使用纯 Markdown 文本框

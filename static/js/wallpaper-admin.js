@@ -252,7 +252,7 @@
   document.querySelectorAll("[data-md-action]").forEach((button) => button.addEventListener("click", () => applyMarkdownAction(button.dataset.mdAction)));
   document.querySelector("[data-save-draft]").addEventListener("click", () => { postForm.elements.draft.checked = true; savePost(true); });
   document.querySelector("[data-publish-post]").addEventListener("click", () => { postForm.elements.draft.checked = false; savePost(false); });
-  document.querySelector("[data-new-post]").addEventListener("click", resetPostEditor);
+  document.querySelector("[data-new-post]").addEventListener("click", () => { clearLocalDraft(); resetPostEditor(); });
   document.querySelector("[data-refresh-posts]").addEventListener("click", () => loadPosts().catch((error) => showMessage(postMessage, error.message, true)));
   document.querySelector("[data-logout]").addEventListener("click", async () => { await request("/api/admin/logout", { method: "POST" }).catch(() => {}); location.reload(); });
   document.querySelector("[data-refresh]").addEventListener("click", () => loadList().catch((error) => showMessage(uploadMessage, error.message, true)));
